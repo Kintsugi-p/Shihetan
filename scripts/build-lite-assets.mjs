@@ -135,7 +135,29 @@ export async function buildLiteAssets({outdir=join(root,'dist/lite-web')}={}) {
     ''
   ].join('\n'));
   const expressionManifest=JSON.parse(await readFile(join(root,'data/classical/manifest.json'),'utf8'));
-  await cp(join(root,'data/classical'),join(outdir,'classical'),{recursive:true});
+  const classicalOut=join(outdir,'classical');
+  await cp(join(root,'data/classical'),classicalOut,{recursive:true});
+  const indexDir=join(classicalOut,'poem-index');
+  for(const name of await readdir(indexDir)){
+    if(!name.endsWith('.json'))continue;
+    const raw=JSON.parse(await readFile(join(indexDir,name),'utf8')),slim={};
+    for(const [k,v] of Object.entries(raw))if([...k].length===1)slim[k]=v;
+    await writeFile(join(indexDir,name),JSON.stringify(slim));
+  }
+  const poemsDir=join(classicalOut,'poems');
+  for(const name of await readdir(poemsDir)){
+    if(!name.endsWith('.json'))continue;
+    const items=JSON.parse(await readFile(join(poemsDir,name),'utf8'));
+    const slim=items.map(({id,collection,title,author,paragraphs,section,chapter})=>{
+      const entry={id,collection,title,author,paragraphs};
+      if(section)entry.section=section;
+      if(chapter)entry.chapter=chapter;
+      return entry;
+    });
+    await writeFile(join(poemsDir,name),JSON.stringify(slim));
+  }
+  const {downloads:_downloads,files:_files,...liteExprManifest}=expressionManifest;
+  await writeFile(join(classicalOut,'manifest.json'),JSON.stringify({...liteExprManifest,poemIndexMode:'unigram'}));
   const files={};for(const file of await readdir(outdir,{recursive:true})){if(file==='build-manifest.json')continue;try{const bytes=await readFile(join(outdir,file));files[file.replaceAll('\\','/')]=createHash('sha256').update(bytes).digest('hex');}catch(error){if(error.code!=='EISDIR')throw error;}}
   const manifest={version:pkg.version,edition:'lite',builtAt:new Date().toISOString(),ai:false,cloudSync:false,dataSchema:1,expressionVersion:expressionManifest.version,expressionCounts:expressionManifest.counts,rhymeRuleVersion:RHYME_RULE_VERSION,mandarinRhymeVersion:MANDARIN_RHYME_VERSION,ciForms:ciForms.map(({id,name,author,length})=>({id,name,author,length})),files,sharedInputs:Object.keys(output.metafile.inputs).filter(file=>file.startsWith('src/')||file.startsWith('public/'))};await writeFile(join(outdir,'build-manifest.json'),JSON.stringify(manifest,null,2));
   console.log('Lite assets: '+outdir);return {outdir,manifest};

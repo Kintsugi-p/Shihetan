@@ -121,9 +121,10 @@ export class ExpressionCore{
     for(let i=0;i<bytes.length;i++){const byte=bytes.charCodeAt(i);delta+=(byte&127)*2**shift;if(byte&128)shift+=7;else{previous+=delta;ids.push(previous);delta=0;shift=0;}}
     return ids;
   }
-  tokens(query){const tokens=[];for(const run of query.match(/[\p{Script=Han}]+/gu)||[])tokens.push(...([...run].length===1?[run]:[...run].slice(1).map((_,i)=>[...run].slice(i,i+2).join(''))));return [...new Set(tokens)];}
+  tokens(query,unigram=false){const tokens=[];for(const run of query.match(/[\p{Script=Han}]+/gu)||[]){const chars=[...run];if(unigram||chars.length===1)tokens.push(...chars);else tokens.push(...chars.slice(1).map((_,i)=>chars.slice(i,i+2).join('')));}return [...new Set(tokens)];}
   async matchingIds(kind,query){
-    const tokens=this.tokens(query);if(!tokens.length)return [];
+    const unigram=kind==='poem-index'&&this.manifest?.poemIndexMode==='unigram';
+    const tokens=this.tokens(query,unigram);if(!tokens.length)return [];
     const postings=await Promise.all(tokens.map(token=>this.posting(kind,token)));postings.sort((a,b)=>a.length-b.length);
     let ids=postings.shift()||[];for(const next of postings){const set=new Set(next);ids=ids.filter(id=>set.has(id));if(!ids.length)break;}return ids;
   }

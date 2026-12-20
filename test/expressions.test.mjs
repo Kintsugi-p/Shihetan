@@ -93,3 +93,24 @@ test('classical guide cards, collocations and phrase-aware t2s preserve literary
   const byMood=await core.search({query:'尾声'});
   assert.ok(byMood.results.some(r=>r.text==='阑珊'&&r.hasCard));
 });
+
+test('unigram poem-index mode matches contiguous terms without requiring bigram postings',async()=>{
+  const manifest={schema:1,version:'uni-1',chunkSize:10,poemIndexMode:'unigram',counts:{poems:2},collections:[{id:'ci',start:0,end:2,count:2}]};
+  const poems=[
+    {id:0,collection:'ci',title:'青玉案',author:'辛弃疾',paragraphs:['灯火阑珊处']},
+    {id:1,collection:'ci',title:'散字示例',author:'佚名',paragraphs:['阑干外珊瑚碎']}
+  ];
+  const postings={'阑':[0,1],'珊':[0,1]};
+  const shard={};
+  const shardOf=ch=>ch.codePointAt(0)%32;
+  for(const [k,v] of Object.entries(postings)){const s=String(shardOf(k)).padStart(2,'0');shard[s]={...(shard[s]||{}),[k]:v};}
+  const core=new ExpressionCore(async path=>{
+    if(path==='manifest.json')return manifest;
+    if(path==='words.json')return {version:'uni-1',chars:[],rows:[]};
+    if(path==='poems/0000.json')return poems;
+    if(path.startsWith('poem-index/'))return shard[path.slice(11,13)]||{};
+    return {};
+  });
+  const res=await core.searchPoems({query:'阑珊'});
+  assert.deepEqual(res.results.map(r=>r.id),[0]);
+});

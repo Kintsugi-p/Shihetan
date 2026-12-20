@@ -27,7 +27,7 @@
 
 ## Android 下载与安装
 
-1. 前往 [Releases 最新版本](https://github.com/Kintsugi-p/Shihetan/releases/latest) 下载 `shihetan-0.11.1.apk`（约 200 MB，含全部离线词典、古诗文与字体）。
+1. 前往 [Releases 最新版本](https://github.com/Kintsugi-p/Shihetan/releases/latest) 下载 `shihetan-0.11.1.apk`（约 155 MB，含全部离线词典、古诗文与字体）。
 2. 系统要求：**Android 8.0+**，且系统 WebView 支持 Chrome 110 及以上。
 3. 打开 APK 按提示完成安装。从旧版（`com.shihetan.lite`）升级时可直接覆盖安装，建议升级前先在应用内「词典与备份 → 导出完整备份」留存一份 JSON 备份。
 
@@ -104,7 +104,7 @@ npm run build:android
 npm test
 ```
 
-当前包含 **80 项**自动化单元测试，覆盖三语发音规则、跨语言韵色与句中韵、古典速览卡与简繁映射、十三辙/多押重心算法、词谱格律、备份完整性与并发写入保护。
+当前包含 **81 项**自动化单元测试，覆盖三语发音规则、跨语言韵色与句中韵、古典速览卡与简繁映射、十三辙/多押重心算法、词谱格律、备份完整性与并发写入保护。
 
 ## 项目文档
 
