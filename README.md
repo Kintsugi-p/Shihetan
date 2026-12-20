@@ -22,8 +22,8 @@
 
 **诗鹤滩**是一款为流行歌词、说唱与古典填词设计的三语创作工具。界面以雾蓝山水为灵感，保持近白稿纸、青灰控件与淡紫点缀的克制视觉风格；核心能力基于真实发音规则与本地语料离线运行，作品、备忘与备份均保存在你自己的设备上。
 
-- **Android 独立版（当前主线 `v0.11.1`）**：内置中、英、日三语词典、古诗文、词谱、词林正韵与 6 款中文字体，安装即用，无广告、无联网依赖、无云端账号。
-- **桌面浏览器工作台（`0.5.0` 源码）**：本地 Node.js 服务运行，保留可选的 Ollama 本地模型改写与聊天协作入口；与 Android 端通过完整备份 JSON 手动互导资料。
+- **Android 独立版（`v0.11.1`）**：内置中、英、日三语词典、古诗文、词谱、词林正韵与 6 款中文字体，安装即用，无广告、无联网依赖、无云端账号。
+- **桌面浏览器工作台（`v0.11.1`）**：与 Android 版完全对齐的功能与界面（宽屏三栏自适应，已移除旧版 Ollama 模型与聊天助手入口），通过本地 Node.js 服务运行；作品、配图、字体与伴奏直接保存在本机 `data/` 目录，并可通过完整备份 JSON 与手机互导。
 
 ## Android 下载与安装
 
@@ -71,11 +71,14 @@
 
 ```bash
 npm install
-npm run dictionaries   # 下载公开词典至 data/dictionaries/
-npm start              # 启动本地服务，默认 http://127.0.0.1:4321
+npm run dictionaries        # 下载公开词典至 data/dictionaries/
+npm run data:chinese        # 补充中文词频与短语（可选）
+npm run data:classical      # 收集古典诗词与辞典（可选）
+npm run data:classical-guide
+npm start                   # 启动本地服务，默认 http://127.0.0.1:4321
 ```
 
-可选本地 AI 辅助（仅桌面端保留，Android 版已彻底移除模型代码）：安装 [Ollama](https://ollama.com/download/windows) 后执行 `ollama pull qwen3.5:4b`，在应用「改写与联想 → 设置」中连接即可。
+桌面端与 Android 端共用同一套无 AI 功能核心与数据格式（宽屏下自动展开左作品 / 中稿纸 / 右工具三栏，窄屏自动退回手机布局）；作品、配图、字体与伴奏支持完整备份 JSON 手动互导。
 
 ## 从源码构建 Android APK
 

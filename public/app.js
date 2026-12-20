@@ -1,4 +1,4 @@
-import {AI_ENABLED,LITE} from './edition.js';
+import {AI_ENABLED,LITE,REMOTE_API} from './edition.js';
 import {platformApi,saveDocument} from './runtime.js';
 import {mountStudioTools} from '/studio-tools.js';
 const liteSongData=LITE?await import('../lite/web/song-data.mjs'):null;
@@ -675,7 +675,7 @@ async function refreshDictionaries() {
     const result=await api('/dictionaries');state.dictionaries=result.sources;const ready=result.sources.filter(x=>x.ready).length;
     $('#dictionaryStatus').textContent=ready===3?'三语词典已就绪':`${ready} / 3 种语言已就绪`;$('#dictionaryCards').replaceChildren();
     for(const source of result.sources){const row=el('div','dictionary-card');const left=el('div');left.append(el('strong','',({zh:'中文 · CC-CEDICT',en:'English · CMUdict',ja:'日本語 · JMdict'})[source.language]),el('small','',source.ready?`下载于 ${date(source.downloadedAt)}${source.entries?' · '+source.entries.toLocaleString()+' 条读音':''}`:'尚未下载'));row.append(left,el('span','',source.ready?'已就绪':'待下载'));$('#dictionaryCards').append(row);}
-    if(LITE){$('#updateDictionaries').hidden=true;$('#updateMessage').textContent='三语词典已内置；更新随新版安装包提供。';return;}
+    if(LITE&&!REMOTE_API){$('#updateDictionaries').hidden=true;$('#updateMessage').textContent='三语词典已内置；更新随新版安装包提供。';return;}
     $('#updateDictionaries').disabled=result.update.running;$('#updateDictionaries').textContent=result.update.running?'正在更新词典…':'联网更新词典';
     $('#updateMessage').textContent=result.update.error||result.update.messages.slice(-3).join(' / ');
     if(result.update.running){clearTimeout(dictionaryTimer);dictionaryTimer=setTimeout(refreshDictionaries,1500);}
@@ -811,7 +811,7 @@ $('#importBackup').addEventListener('click',()=>$('#importFile').click());
 $('#importFile').addEventListener('change',async()=>{
   const file=$('#importFile').files[0];if(!file)return;try{const max=LITE?litePictures.MAX_BACKUP:5*1024*1024;if(file.size>max)throw new Error('请选择小于 '+Math.round(max/(1024*1024))+' MB 的作品文件。');if(!await flushSave())return;const content=await file.text();if(file.name.toLowerCase().endsWith('.txt'))await newSong({title:file.name.replace(/\.txt$/i,''),content});else{const imported=await api('/import',{method:'POST',body:JSON.parse(content)});const bootstrap=await api('/bootstrap');state.songs=bootstrap.songs;state.favorites=bootstrap.favorites;state.feedback=bootstrap.feedback;$('#favoriteCount').textContent=state.favorites.length;if(imported.length)applySong(imported[0]);toast(`已导入 ${imported.length} 首作品副本`);}$('#dataDialog').close();}catch(e){toast(e.message);}finally{$('#importFile').value='';}
 });
-if(!LITE)$('#updateDictionaries').addEventListener('click',async()=>{try{await api('/dictionaries/update',{method:'POST',body:{}});refreshDictionaries();}catch(e){toast(e.message);}});
+if(REMOTE_API||!LITE)$('#updateDictionaries')?.addEventListener('click',async()=>{try{await api('/dictionaries/update',{method:'POST',body:{}});refreshDictionaries();}catch(e){toast(e.message);}});
 $('#recoverDraft').addEventListener('click',async()=>{const draft=state.pendingDraft;if(!draft)return;const oldId=state.song.id;await newSong({...draft,title:(draft.title||'未命名作品')+' · 恢复草稿'});if(state.song.id!==oldId){localStorage.removeItem(draftKey(oldId));$('#recoveryBar').hidden=true;toast('未提交的草稿已恢复为独立作品');}});
 $('#dismissDraft').addEventListener('click',()=>{localStorage.removeItem(draftKey(state.song.id));state.pendingDraft=null;$('#recoveryBar').hidden=true;});
 document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();flushSave();}});

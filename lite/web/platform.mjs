@@ -26,7 +26,7 @@ async function query(operation,params,signal) {
 
 export async function liteApi(path,{method='GET',body,signal}={}) {
   if(path.startsWith('/expressions/'))return query(path,body||{},signal);
-  if(['/rhymes','/rhymes/cross','/compare-rhymes','/analyze-mixed','/analyze-lyrics','/reading-options','/ci-rhymes','/check-meter'].includes(path)&&method==='POST')return query(path,body,signal);
+  if(['/rhymes','/rhymes/compose','/rhymes/cross','/compare-rhymes','/analyze-mixed','/analyze-lyrics','/reading-options','/ci-rhymes','/check-meter','/snippets/match-rhyme'].includes(path)&&method==='POST')return query(path,body,signal);
   const workspace=await store();
   const isStandalone=globalThis.matchMedia?.('(display-mode: standalone)').matches||globalThis.navigator?.standalone===true;
   if(path==='/bootstrap')return {songs:workspace.state.songs.map(({content,notes,versions,writingData,lite,...song})=>({...song,...(lite?.cover?{lite:{cover:lite.cover}}:{})})),favorites:structuredClone(workspace.state.favorites),feedback:structuredClone(workspace.state.feedback),dataDirectory:native?'此手机上的应用私有存储':isStandalone?'此设备的独立应用本机存储':'此浏览器的本机离线存储',dictionaries:(await manifest()).sources,recovered:workspace.recovered,hasDeleted:!!workspace.state.liteTrash?.length};

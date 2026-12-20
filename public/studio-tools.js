@@ -1,5 +1,4 @@
 import {AI_ENABLED,LITE} from './edition.js';
-import {mountAiStudio} from './ai-studio.js';
 import {saveDocument} from './runtime.js';
 import {buildPerformance,diffLines,parseRhythmTemplate,rhythmTemplate} from '/music-utils.mjs';
 import {mountCrossTools} from '/cross-tools.js';
@@ -52,7 +51,7 @@ export function mountStudioTools(host) {
     }catch(error){toast(error.message);}
   }
 
-  const ai=AI_ENABLED?mountAiStudio(host,{openPanel,saveSnippet}):null;
+  const ai=null;
   const expressions=mountExpressionTools({...host,saveSnippet},{openPanel});
   panels.expression=expressions.panel;
 

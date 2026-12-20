@@ -1,3 +1,4 @@
+import {REMOTE_API} from '../../public/edition.js';
 import {getLyricsSelection,isLyricsSelectionCurrent,restoreLyricsSelection,searchLyricsSelection,openExpressionSelection,liteEditorHost} from '../../public/app.js';
 import {enhanceSheetDialog} from './ui.mjs';
 import {mountCiStudio} from './ci-studio.mjs';
@@ -172,9 +173,16 @@ function selectMeterField(field,range,index) {
   refreshSelection();
 }
 
+const isDesktopWide=()=>document.body.dataset.desktop==='true'&&window.innerWidth>=1024;
 function openHalfSheet(tabName,source){
   origin={...source,editorScrollTop:writingSurface().scrollTop};
   selection=null;
+  if(isDesktopWide()){
+    if(tabName==='ci')ci.openCatalog();
+    else writer.openToolTab(tabName);
+    refreshSelection();
+    return;
+  }
   if(document.activeElement?.matches('textarea,[contenteditable="true"]'))document.activeElement.blur();
   if(document.body.dataset.view!=='write')setView('write');
   sheet.openSheet(tabName,origin,{initialDetent:'half'});
@@ -262,8 +270,8 @@ globalThis.shihetanBack=()=>{
 const licenseButton=document.createElement('button');licenseButton.className='secondary-button';licenseButton.textContent='查看完整许可文本';$('#dataDialog .dialog-body').append(licenseButton);
 licenseButton.addEventListener('click',async()=>{try{const texts=await Promise.all(['zh','en','ja','metrical','MaShanZheng-OFL','ChironSung-LICENSE','Zhuque-LICENSE','WenKai-OFL','SourceHanSans-LICENSE','SourceHanSerif-LICENSE'].map(async name=>{const response=await fetch('/licenses/'+name+'.txt');if(!response.ok)throw new Error('许可文本未能载入');return await response.text();}));$('#noticeText').textContent=texts.join('\n\n────────────────\n\n');$('#noticeDialog').showModal();}catch(error){$('#updateMessage').textContent=error.message;}});
 
-// PWA mode (iOS Safari / standalone Home Screen / desktop browser): register Service Worker & offer 1-tap core offline cache.
-if(!globalThis.ShiheTan){
+// PWA mode (iOS Safari / standalone Home Screen / mobile web preview): skip on native Android and local desktop HTTP server.
+if(!globalThis.ShiheTan&&!REMOTE_API){
   const isStandalone=window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   navigator.storage?.persist?.().catch(()=>{});
