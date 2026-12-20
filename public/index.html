@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>诗鹤滩 · 作词工作台</title><meta name="description" content="诗鹤滩，在文字与声音之间。中文、英文、日文押韵与个人歌词工作台。"><meta name="theme-color" content="#eaf2f5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/tools.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7v16H4zM11 4h9v16h-9M7 8h1m6 0h3m-3 4h3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 3v6m0 4v8M12 3v11m0 4v3M19 3v2m0 4v12M2 9h6m1 5h6m1-9h6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12M4 9l5-5M4 9l5 5"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 9H10a6 6 0 0 0 0 12m16-12-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-crane" viewBox="0 0 40 40"><path d="M5 13c6 0 11 3 15 8 3-6 8-10 15-12-3 6-7 10-13 13l-2 7-2-7C12 21 8 18 5 13Z"/><path d="m20 21 5-6 5-1M9 32c7-3 15 3 23-1"/></symbol>
+  </defs></svg>
+  <div class="app-shell" inert aria-busy="true">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="诗鹤滩首页"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-crane"/></svg></span><span>诗鹤滩<small>SHI HE TAN</small></span></a>
+      <p class="brand-caption">在文字与声音之间</p>
+      <div class="sidebar-title"><span>我的作品</span><span id="songCount" class="muted">0</span></div>
+      <button id="newSong" class="new-song"><svg><use href="#i-plus"/></svg>新建作品</button>
+      <input id="songFilter" class="song-filter" aria-label="搜索作品" placeholder="搜索作品…" autocomplete="off">
+      <nav id="songList" class="song-list" aria-label="作品列表"></nav>
+      <div class="sidebar-bottom">
+        <figure class="cover-art"><img src="/cover.png" alt="诗鹤滩：雾蓝山水与淡紫花丛" width="658" height="658"><figcaption>把灵感，留在这一岸。</figcaption></figure>
+        <button id="openFavorites" class="nav-button"><svg><use href="#i-star"/></svg>收藏的韵脚<span id="favoriteCount">0</span></button>
+        <button id="openData" class="nav-button"><svg><use href="#i-sliders"/></svg>词典与数据</button>
+        <div class="sidebar-note"><span class="status-dot"></span><span id="dictionaryStatus">正在载入词典状态</span></div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="workspace-heading"><span class="eyebrow">A PLACE FOR YOUR WORDS</span><span class="topbar-title">作词工作台</span></div><div class="top-actions"><span id="saveStatus" role="status" class="save-status">正在打开</span><button id="versions" class="quiet-button" aria-label="作品版本" title="作品版本"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>版本</span></button><button id="exportText" class="quiet-button" aria-label="导出歌词" title="导出歌词"><svg aria-hidden="true"><use href="#i-down"/></svg><span>导出</span></button><span class="workspace-seal" aria-hidden="true">诗</span></div></header>
+      <div id="recoveryBar" class="recovery-bar" hidden><span>发现上次未提交的本机草稿。</span><button id="recoverDraft">另存为恢复作品</button><button id="dismissDraft">使用已保存版本</button></div>
+      <main class="studio">
+        <section class="writing-room" aria-label="歌词编辑区">
+          <div class="paper">
+            <div class="paper-meta"><span class="document-type">LYRICS / 歌词</span><div class="paper-meta-right"><select id="songLanguage" aria-label="作品语言"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select><div class="style-switch" role="group" aria-label="作品风格"><button data-style="pop" aria-pressed="true">流行歌词</button><button data-style="rap" aria-pressed="false">说唱</button></div></div></div>
+            <input id="songTitle" class="song-title" aria-label="作品名称" placeholder="给这首歌起个名字" maxlength="200">
+            <div class="editor-toolbar"><div class="section-tools"><button data-section="主歌">＋ 主歌</button><button data-section="副歌">＋ 副歌</button><button data-section="桥段">＋ 桥段</button></div><div class="history-tools"><button id="undo" class="icon-button" aria-label="撤回编辑" title="撤回 Ctrl+Z"><svg><use href="#i-undo"/></svg></button><button id="redo" class="icon-button" aria-label="重做编辑" title="重做 Ctrl+Shift+Z"><svg><use href="#i-redo"/></svg></button></div></div>
+            <textarea id="lyrics" spellcheck="false" aria-label="歌词正文" placeholder="把第一句，留在这里。&#10;&#10;选中一个词，寻找它的回响。"></textarea>
+            <div class="editor-foot"><span id="writingStats">0 字符 · 0 行</span><span id="selectionHint">选中文字，开始查韵</span></div>
+            <div class="notes"><label for="notes">灵感便签 <span>留下一些还没成句的想法</span></label><textarea id="notes" aria-label="灵感便签" placeholder="一个画面、一种情绪，或下一句的方向…" maxlength="20000"></textarea></div>
+          </div>
+          <div class="writing-caption"><span class="caption-line"></span> 让文字停泊，让声音流动。<span class="caption-line"></span></div>
+        </section>
+        <aside class="tools-panel" aria-label="作词工具">
+          <div class="panel-tabs" role="tablist"><button id="rhymeTab" role="tab" aria-selected="true" aria-controls="rhymePanel">找韵脚</button><button id="assistantTab" role="tab" aria-selected="false" aria-controls="assistantPanel"><svg><use href="#i-spark"/></svg>改写与联想</button></div>
+          <section id="rhymePanel" role="tabpanel" aria-labelledby="rhymeTab">
+            <div class="panel-heading"><h1>找一个好韵</h1><p>从声音出发，让下一句自然发生。</p></div>
+            <form id="rhymeForm">
+              <div class="language-switch" role="group" aria-label="押韵语言"><button type="button" data-language="zh" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">English</button><button type="button" data-language="ja" aria-pressed="false">日本語</button></div>
+              <div class="field-label"><label for="query">目标词或短语</label><button type="button" id="useSelection" class="text-button">使用选中文字 ↗</button></div>
+              <input id="query" class="query-input" placeholder="例如：心跳" maxlength="100" autocomplete="off">
+              <div class="paired-fields"><label>匹配长度<select id="rhymeCount"><option value="1">单押 · 1 音节</option><option value="2" selected>双押 · 2 音节</option><option value="3">三押 · 3 音节</option><option value="4">4 音节</option><option value="5">5 音节</option><option value="6">6 音节</option></select></label><label>候选长度<select id="wordLength"><option value="">不限</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label></div>
+              <div class="field-label"><span>押韵宽松度</span><span id="loosenessHint">允许部分介音差异</span></div>
+              <div class="looseness-switch" role="group" aria-label="押韵宽松度"><button type="button" data-looseness="strict" aria-pressed="false">严谨</button><button type="button" data-looseness="natural" aria-pressed="true">自然</button><button type="button" data-looseness="wide" aria-pressed="false">探索</button></div>
+              <details id="pronunciationDetails" class="pronunciation-details"><summary>读音与更多选项</summary><label for="reading">指定读音 <span id="readingHelp">拼音，音节间加空格</span></label><input id="reading" placeholder="如 xin1 tiao4" maxlength="300"><label id="readingChoiceLabel" for="readingChoice" hidden>词典中的其他读音<select id="readingChoice"></select></label><label class="checkbox-label" id="toneLabel"><input id="matchTones" type="checkbox">同时匹配声调</label></details>
+              <button id="searchButton" class="primary-button search-button" type="submit"><span>查找押韵</span><svg><use href="#i-arrow"/></svg></button>
+            </form>
+            <div id="searchError" class="inline-error" role="alert" hidden></div>
+            <div id="queryAnalysis" class="query-analysis" hidden></div>
+            <div id="resultsHeader" class="results-header" hidden></div>
+            <div id="rhymeResults" class="rhyme-results" aria-live="polite"><div class="search-empty"><div class="empty-art"><span>心</span><i>∿</i><span>音</span></div><h2>一句话，可以有很多回响</h2><p>输入一个词，或选中正文中的片段。<br>试着从这些声音开始：</p><div class="example-chips"><button data-example="心跳" data-lang="zh">心跳 ↗</button><button data-example="night" data-lang="en">night ↗</button><button data-example="未来" data-lang="ja">未来 ↗</button></div></div></div>
+            <p id="sourceNote" class="source-note">发音来自 CC-CEDICT、CMUdict 与 JMdict。<br>听感有余地，结果可按你的唱法调整。</p>
+          </section>
+          <section id="assistantPanel" role="tabpanel" aria-labelledby="assistantTab" hidden>
+            <div class="panel-heading"><h1>让灵感接着往下走</h1><p>使用本地模型，或与当前聊天里的助手协作。</p></div>
+            <div class="local-model-card"><div><strong>本地创作助手</strong><span id="localModelStatus">连接 Ollama，直接生成候选</span></div><button id="openLocalModel" class="text-button">设置 ↗</button></div>
+            <div class="assistant-explainer"><span>01 保存请求</span><span>02 在聊天里告诉助手</span><span>03 回来挑选写法</span></div>
+            <label class="standalone-label" for="assistantInstruction">这一段，你想怎么写？</label><textarea id="assistantInstruction" class="assistant-instruction" placeholder="例如：保留离别的意思，为选中的句子写 5 个不同版本。句尾与「远方」押韵，语气克制。"></textarea>
+            <div class="example-chips assistant-examples"><button data-instruction="保留原意，为选中的句子提供 5 个更自然的写法，并解释韵脚。">换一种表达</button><button data-instruction="结合当前歌词，给出 5 个下一句的方向，注意情绪推进和押韵。">接下一句</button><button data-instruction="根据歌词主题，扩展具体的画面、动作和细节，避免空泛表达。">找一些意象</button></div>
+            <button id="generateLocal" class="primary-button"><svg><use href="#i-spark"/></svg><span>用本地模型生成</span></button>
+            <div id="generationError" class="inline-error" role="alert" hidden></div>
+            <button id="createRequest" class="chat-request-button">交给当前聊天里的助手 ↗</button>
+            <div id="requestHandoff" class="request-handoff" hidden><strong>请求已准备好</strong><p>复制这句话，发送到当前聊天。助手处理后，结果会出现在下方。</p><textarea id="handoffText" readonly aria-label="发送给助手的消息"></textarea><button id="copyHandoff" class="secondary-button"><svg><use href="#i-copy"/></svg>复制给聊天助手</button></div>
+            <div class="results-header"><span>写作请求与回复</span><button id="refreshRequests" class="text-button">刷新</button></div><div id="assistantRequests" class="assistant-requests"><p class="muted">还没有写作请求。</p></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+  <dialog id="dataDialog"><div class="dialog-header"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>词典与数据</h2></div><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="dialog-body"><p class="muted">公开词典联网下载并缓存在本机。基础查韵无需 API 密钥。</p><div id="dictionaryCards"></div><button id="updateDictionaries" class="secondary-button">联网更新词典</button><p id="updateMessage" class="small-text" role="status"></p><hr><h3>保存与备份</h3><p>作品自动保存到本机，建议定期导出完整备份。</p><code id="dataPath" class="data-path"></code><div class="button-row"><button id="exportBackup" class="secondary-button">导出完整备份</button><button id="importBackup" class="secondary-button">导入作品 / 备份</button></div><p class="small-text">导入会创建新的作品副本。支持 .txt 文本和诗鹤滩 .json 备份。</p><hr><h3>发音数据来源</h3><p class="small-text">中文：<a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noreferrer">CC-CEDICT / MDBG</a>，CC BY-SA 4.0。英文：<a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict / Carnegie Mellon University</a>，BSD-2-Clause。日文：<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noreferrer">JMdict / James William BREEN & EDRDG</a>，CC BY-SA 4.0。数据未改变原词条，内存中建立检索索引。</p></div></dialog>
+  <dialog id="favoritesDialog"><div class="dialog-header"><div><span class="eyebrow">KEEP THE GOOD WORDS</span><h2>收藏的韵脚</h2></div><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="favoritesList" class="dialog-body"></div></dialog>
+  <dialog id="versionsDialog"><div class="dialog-header"><div><span class="eyebrow">EVERY VERSION COUNTS</span><h2>作品版本</h2></div><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="dialog-body"><button id="saveVersion" class="secondary-button"><svg><use href="#i-plus"/></svg>保存当前版本</button><p class="small-text">自动保存保留当前内容；手动快照保留你想回看的写法。</p><div id="versionList"></div></div></dialog>
+  <dialog id="localModelDialog"><div class="dialog-header"><div><span class="eyebrow">LOCAL WRITING PARTNER</span><h2>本地创作助手</h2></div><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="dialog-body"><p>安装并启动 <a href="https://ollama.com/download/windows" target="_blank" rel="noreferrer">Ollama</a>，下载模型后就能直接生成歌词建议，无需 API 密钥。</p><div class="setup-command"><span>建议先用 Qwen3.5 4B</span><code>ollama pull qwen3.5:4b</code><small>适合本机 8GB 显存的起始选择；实际速度与显存余量有关。</small></div><label class="model-field" for="modelBaseUrl">Ollama 本机地址<input id="modelBaseUrl" value="http://127.0.0.1:11434" placeholder="http://127.0.0.1:11434"></label><label class="model-field" for="modelName">模型名称<input id="modelName" value="qwen3.5:4b" placeholder="qwen3.5:4b" list="installedModels"><datalist id="installedModels"></datalist></label><div class="button-row"><button id="saveModelSettings" class="secondary-button">保存设置</button><button id="checkLocalModel" class="secondary-button">检测连接</button></div><p id="modelConnectionInfo" class="small-text" role="status"></p><p class="small-text">仅连接本机服务。模型返回候选供你挑选；采用前可在查韵栏核对声音。长作品会围绕选区截取上下文。</p></div></dialog>
+  <input id="importFile" type="file" accept=".json,.txt" hidden><div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

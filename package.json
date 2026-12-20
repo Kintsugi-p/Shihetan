@@ -1,0 +1,27 @@
+{
+  "name": "shihetan-lyrics",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "诗鹤滩 · 个人三语作词工作台",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node scripts/test.mjs",
+    "dictionaries": "node scripts/download-dictionaries.mjs",
+    "build:lite": "node scripts/build-lite-assets.mjs",
+    "build:android": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "preview:lite": "node scripts/preview-lite.mjs",
+    "release": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release.ps1",
+    "data:classical": "python scripts/collect-classical-data.py",
+    "data:classical-guide": "python scripts/build-classical-guide.py",
+    "data:chinese": "python scripts/expand-chinese-data.py",
+    "data:english": "python scripts/expand-english-data.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "linkedom": "0.18.12"
+  }
+}

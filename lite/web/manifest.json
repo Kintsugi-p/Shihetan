@@ -1,0 +1,26 @@
+{
+  "name": "诗鹤滩",
+  "short_name": "诗鹤滩",
+  "description": "在文字与声音之间。离线歌词写作、三语寻韵、炼字与词谱工作台。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2f4f5",
+  "theme_color": "#f2f4f5",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

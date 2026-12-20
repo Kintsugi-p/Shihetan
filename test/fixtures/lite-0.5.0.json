@@ -1,0 +1,236 @@
+{
+  "from": "LiteStore 0.5.0",
+  "workspace": {
+    "schemaVersion": 1,
+    "songs": [
+      {
+        "id": "f1856031-b654-4309-8f3e-15076d940786",
+        "title": "0.5.0 升级测试作品",
+        "content": "金秋雨露旱逢甘\n轻舟已过万重山",
+        "notes": "0.5.0 修改后的测试便签",
+        "language": "zh",
+        "style": "rap",
+        "createdAt": "2026-11-24T02:50:16.065Z",
+        "updatedAt": "2026-11-24T02:50:16.067Z",
+        "revision": 2,
+        "versions": [
+          {
+            "id": "a9ceb1d3-cace-493a-937d-d14d22efaeb9",
+            "label": "0.5.0 原文",
+            "title": "0.5.0 升级测试作品",
+            "content": "金秋雨露旱逢甘\n轻舟已过万重山",
+            "notes": "假数据。上片的第二句保留停顿。",
+            "writingData": {
+              "repeatExceptions": [
+                "line:金秋雨露旱逢甘"
+              ],
+              "lineSettings": {
+                "e15c40b0-0": {
+                  "sourceText": "金秋雨露旱逢甘",
+                  "reading": "",
+                  "language": "zh",
+                  "template": "",
+                  "bpm": 96,
+                  "beats": 4,
+                  "events": [
+                    {
+                      "index": 1,
+                      "type": "breath"
+                    }
+                  ]
+                }
+              }
+            },
+            "createdAt": "2026-11-24T02:50:16.066Z"
+          }
+        ],
+        "writingData": {
+          "repeatExceptions": [
+            "line:金秋雨露旱逢甘"
+          ],
+          "lineSettings": {
+            "e15c40b0-0": {
+              "sourceText": "金秋雨露旱逢甘",
+              "reading": "",
+              "language": "zh",
+              "template": "",
+              "bpm": 96,
+              "beats": 4,
+              "events": [
+                {
+                  "index": 1,
+                  "type": "breath"
+                }
+              ]
+            }
+          }
+        },
+        "writingRevision": 1
+      }
+    ],
+    "favorites": [
+      {
+        "key": "月光|zh|yue4 guang1",
+        "text": "月光",
+        "language": "zh",
+        "reading": "yue4 guang1",
+        "createdAt": "2026-11-24T02:50:16.067Z"
+      }
+    ],
+    "feedback": [
+      {
+        "query": "远方",
+        "candidate": "月光",
+        "language": "zh",
+        "verdict": "maybe",
+        "createdAt": "2026-11-24T02:50:16.067Z"
+      }
+    ],
+    "resources": {
+      "words": [
+        {
+          "id": "655399cd-9664-4360-9d4d-648ad10e4dc7",
+          "text": "归海",
+          "language": "zh",
+          "reading": "gui1 hai3",
+          "meaning": "测试词条",
+          "tags": "",
+          "partOfSpeech": "",
+          "register": "",
+          "createdAt": "2026-11-24T02:50:16.067Z"
+        }
+      ],
+      "snippets": [
+        {
+          "id": "bc472c21-62cf-4334-8c25-f75e83ab0289",
+          "kind": "alternative",
+          "text": "雾停在旧港湾",
+          "notes": "",
+          "tags": "",
+          "songId": "f1856031-b654-4309-8f3e-15076d940786",
+          "sourceText": "金秋雨露旱逢甘\n轻舟已过万重山",
+          "createdAt": "2026-11-24T02:50:16.068Z"
+        }
+      ]
+    },
+    "settings": {
+      "fontSize": 22
+    }
+  },
+  "backup": {
+    "format": "yuyun-backup",
+    "schemaVersion": 1,
+    "exportedAt": "2026-11-24T02:50:16.068Z",
+    "songs": [
+      {
+        "id": "f1856031-b654-4309-8f3e-15076d940786",
+        "title": "0.5.0 升级测试作品",
+        "content": "金秋雨露旱逢甘\n轻舟已过万重山",
+        "notes": "0.5.0 修改后的测试便签",
+        "language": "zh",
+        "style": "rap",
+        "createdAt": "2026-11-24T02:50:16.065Z",
+        "updatedAt": "2026-11-24T02:50:16.067Z",
+        "revision": 2,
+        "versions": [
+          {
+            "id": "a9ceb1d3-cace-493a-937d-d14d22efaeb9",
+            "label": "0.5.0 原文",
+            "title": "0.5.0 升级测试作品",
+            "content": "金秋雨露旱逢甘\n轻舟已过万重山",
+            "notes": "假数据。上片的第二句保留停顿。",
+            "writingData": {
+              "repeatExceptions": [
+                "line:金秋雨露旱逢甘"
+              ],
+              "lineSettings": {
+                "e15c40b0-0": {
+                  "sourceText": "金秋雨露旱逢甘",
+                  "reading": "",
+                  "language": "zh",
+                  "template": "",
+                  "bpm": 96,
+                  "beats": 4,
+                  "events": [
+                    {
+                      "index": 1,
+                      "type": "breath"
+                    }
+                  ]
+                }
+              }
+            },
+            "createdAt": "2026-11-24T02:50:16.066Z"
+          }
+        ],
+        "writingData": {
+          "repeatExceptions": [
+            "line:金秋雨露旱逢甘"
+          ],
+          "lineSettings": {
+            "e15c40b0-0": {
+              "sourceText": "金秋雨露旱逢甘",
+              "reading": "",
+              "language": "zh",
+              "template": "",
+              "bpm": 96,
+              "beats": 4,
+              "events": [
+                {
+                  "index": 1,
+                  "type": "breath"
+                }
+              ]
+            }
+          }
+        },
+        "writingRevision": 1
+      }
+    ],
+    "favorites": [
+      {
+        "key": "月光|zh|yue4 guang1",
+        "text": "月光",
+        "language": "zh",
+        "reading": "yue4 guang1",
+        "createdAt": "2026-11-24T02:50:16.067Z"
+      }
+    ],
+    "feedback": [
+      {
+        "query": "远方",
+        "candidate": "月光",
+        "language": "zh",
+        "verdict": "maybe",
+        "createdAt": "2026-11-24T02:50:16.067Z"
+      }
+    ],
+    "resources": {
+      "words": [
+        {
+          "id": "655399cd-9664-4360-9d4d-648ad10e4dc7",
+          "text": "归海",
+          "language": "zh",
+          "reading": "gui1 hai3",
+          "meaning": "测试词条",
+          "tags": "",
+          "partOfSpeech": "",
+          "register": "",
+          "createdAt": "2026-11-24T02:50:16.067Z"
+        }
+      ],
+      "snippets": [
+        {
+          "id": "bc472c21-62cf-4334-8c25-f75e83ab0289",
+          "kind": "alternative",
+          "text": "雾停在旧港湾",
+          "notes": "",
+          "tags": "",
+          "songId": "f1856031-b654-4309-8f3e-15076d940786",
+          "sourceText": "金秋雨露旱逢甘\n轻舟已过万重山",
+          "createdAt": "2026-11-24T02:50:16.068Z"
+        }
+      ]
+    }
+  }
+}

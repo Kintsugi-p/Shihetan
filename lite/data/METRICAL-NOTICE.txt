@@ -1,0 +1,30 @@
+诗鹤滩 Lite · 词谱、韵部和字体
+
+《御定词谱》（四库全书本），王奕清等奉敕编。选取的原谱体、句读及范词是古籍资料。
+每体可在「词谱」中查看对应的卷次。扩充资料依据《钦定词谱》古籍原文，从殆知阁转录提取
+词牌名、作者、范词、原谱圈记及句读、韵位。转换为应用自己的谱位格式，保留可核对的谱体。
+https://zh.wikisource.org/wiki/御定詞譜_(四庫全書本)
+https://www.shuge.org/view/qin_ding_ci_pu/
+https://daizhige.org/诗藏/词集/钦定词谱.html
+https://daizhige.org/about
+电子底本 SHA-256：d95de06eae9c6032640d160faa071bd000561705429b9b09dfccaa0750e75786
+《醉花阴》《鹊桥仙》的个别句读据四库本卷09及卷12核订。
+《雨霖铃》例中「那」的平读参照《广韵》歌韵。
+https://ctext.org/text.pl?if=gb&node=295199
+
+《词林正韵》，戈载。字表底本为维基文库贡献者的《詞林正韻》转录，
+固定修订 12977287。索引移除例词和注释，保存韵部、声类、小韵和字，并添加检索用简体别名。
+维基文库转录及由此生成的索引采用 CC BY-SA 4.0。
+https://zh.wikisource.org/w/index.php?title=詞林正韻&oldid=12977287
+https://zh.wikisource.org/w/index.php?title=詞林正韻&action=history
+https://creativecommons.org/licenses/by-sa/4.0/
+简繁检索映射沿用 CC-CEDICT 衍生数据，详见古典表达来源说明。
+
+普通话十三辙归并规则参考《十三辙新韵书》编者说明及汉语拼音的四呼、韵类对照。
+使用衣期辙收 ü、er，保留独立的姑苏与乜斜等归部。
+https://www.cp.com.cn/book/36974b70-9.html
+https://www.sdshxy.edu.cn/news/jiaoxueguanli/jiaoxueyunxing/20080605/1571.html
+
+Ma Shan Zheng 由 The Ma Shan Zheng Project Authors 提供，SIL OFL 1.1。
+随应用分发 WOFF2 格式及完整 OFL 文本。
+https://github.com/google/fonts/tree/main/ofl/mashanzheng
